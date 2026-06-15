@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
-import { useAuditStore } from '../stores/audit'
-import { useAuthStore } from '../../../modules/auth/stores/auth'
-import api from '../../../lib/axios'
-import TemplateList from '../../../components/TemplateList.vue'
+import { useAuditStore } from '@/modules/finance/stores/audit'
+import { useAuthStore } from '@/modules/auth/stores/auth'
+import api from '@/lib/axios'
+import TemplateList from '@/components/TemplateList.vue'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 import Select from 'primevue/select'

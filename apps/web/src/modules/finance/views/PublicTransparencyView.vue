@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import api from '../../../lib/axios'
+import api from '@/lib/axios'
 import Card from 'primevue/card'
 import Tag from 'primevue/tag'
 

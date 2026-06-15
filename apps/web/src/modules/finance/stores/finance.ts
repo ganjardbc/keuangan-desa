@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import api from '../../../lib/axios'
+import api from '@/lib/axios'
 
 export interface KasAccount {
   id: string

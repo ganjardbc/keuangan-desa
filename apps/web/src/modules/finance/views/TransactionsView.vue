@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
-import { useFinanceStore } from '../stores/finance'
-import { useAuthStore } from '../../../modules/auth/stores/auth'
-import TemplateList from '../../../components/TemplateList.vue'
-import StatsCards from '../components/StatsCards.vue'
+import { useFinanceStore } from '@/modules/finance/stores/finance'
+import { useAuthStore } from '@/modules/auth/stores/auth'
+import TemplateList from '@/components/TemplateList.vue'
+import StatsCards from '@/modules/finance/components/StatsCards.vue'
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
 import InputGroup from 'primevue/inputgroup'
@@ -12,7 +12,7 @@ import Select from 'primevue/select'
 import Paginator from 'primevue/paginator'
 
 // Import new Dialog component
-import TransactionDialog from '../components/TransactionDialog.vue'
+import TransactionDialog from '@/modules/finance/components/TransactionDialog.vue'
 
 const financeStore = useFinanceStore()
 const authStore = useAuthStore()

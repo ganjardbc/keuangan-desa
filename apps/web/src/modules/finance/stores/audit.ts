@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import api from '../../../lib/axios'
+import api from '@/lib/axios'
 
 export interface AuditLogEntry {
   id: string

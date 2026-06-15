@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
-import { useProjectStore, type ProyekKegiatan } from '../stores/project'
-import { useAuthStore } from '../../../modules/auth/stores/auth'
-import TemplateList from '../../../components/TemplateList.vue'
+import {
+  useProjectStore,
+  type ProyekKegiatan,
+} from '@/modules/finance/stores/project'
+import { useAuthStore } from '@/modules/auth/stores/auth'
+import TemplateList from '@/components/TemplateList.vue'
 import Card from 'primevue/card'
 import Button from 'primevue/button'
 import Tag from 'primevue/tag'
@@ -12,9 +15,9 @@ import InputText from 'primevue/inputtext'
 import Paginator from 'primevue/paginator'
 
 // Import new Dialog components
-import ProjectDialog from '../components/ProjectDialog.vue'
-import ProjectDetailsDialog from '../components/ProjectDetailsDialog.vue'
-import ConfirmDeleteDialog from '../components/ConfirmDeleteDialog.vue'
+import ProjectDialog from '@/modules/finance/components/ProjectDialog.vue'
+import ProjectDetailsDialog from '@/modules/finance/components/ProjectDetailsDialog.vue'
+import ConfirmDeleteDialog from '@/modules/finance/components/ConfirmDeleteDialog.vue'
 
 const projectStore = useProjectStore()
 const authStore = useAuthStore()

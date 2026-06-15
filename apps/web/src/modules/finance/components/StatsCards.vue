@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useFinanceStore } from '../stores/finance'
+import { useFinanceStore } from '@/modules/finance/stores/finance'
 import Card from 'primevue/card'
 
 const financeStore = useFinanceStore()

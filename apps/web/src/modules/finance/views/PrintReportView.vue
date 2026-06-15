@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onMounted, computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useFinanceStore } from '../stores/finance'
-import { useAuthStore } from '../../../modules/auth/stores/auth'
+import { useFinanceStore } from '@/modules/finance/stores/finance'
+import { useAuthStore } from '@/modules/auth/stores/auth'
 import Button from 'primevue/button'
 
 const route = useRoute()

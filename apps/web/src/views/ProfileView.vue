@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { useAuthStore } from '../modules/auth/stores/auth'
-import TemplateList from '../components/TemplateList.vue'
+import { useAuthStore } from '@/modules/auth/stores/auth'
+import TemplateList from '@/components/TemplateList.vue'
 import Card from 'primevue/card'
 import Button from 'primevue/button'
 import Tag from 'primevue/tag'

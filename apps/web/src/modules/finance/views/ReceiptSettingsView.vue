@@ -4,9 +4,9 @@ import Card from 'primevue/card'
 import Button from 'primevue/button'
 import Textarea from 'primevue/textarea'
 import Message from 'primevue/message'
-import api from '../../../lib/axios'
-import { useAuthStore } from '../../../modules/auth/stores/auth'
-import TemplateList from '../../../components/TemplateList.vue'
+import api from '@/lib/axios'
+import { useAuthStore } from '@/modules/auth/stores/auth'
+import TemplateList from '@/components/TemplateList.vue'
 
 const authStore = useAuthStore()
 

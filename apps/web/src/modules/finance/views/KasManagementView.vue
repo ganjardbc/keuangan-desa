@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
-import { useFinanceStore, type KasAccount } from '../stores/finance'
-import { useAuthStore } from '../../../modules/auth/stores/auth'
-import TemplateList from '../../../components/TemplateList.vue'
+import {
+  useFinanceStore,
+  type KasAccount,
+} from '@/modules/finance/stores/finance'
+import { useAuthStore } from '@/modules/auth/stores/auth'
+import TemplateList from '@/components/TemplateList.vue'
 import Button from 'primevue/button'
 import Paginator from 'primevue/paginator'
 
 // Import new Dialog components
-import KasAccountDialog from '../components/KasAccountDialog.vue'
-import ConfirmDeleteDialog from '../components/ConfirmDeleteDialog.vue'
+import KasAccountDialog from '@/modules/finance/components/KasAccountDialog.vue'
+import ConfirmDeleteDialog from '@/modules/finance/components/ConfirmDeleteDialog.vue'
 
 const financeStore = useFinanceStore()
 const authStore = useAuthStore()

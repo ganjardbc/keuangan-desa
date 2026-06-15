@@ -7,8 +7,8 @@ import Dialog from 'primevue/dialog'
 import InputText from 'primevue/inputtext'
 import Select from 'primevue/select'
 import Tag from 'primevue/tag'
-import api from '../../../lib/axios'
-import TemplateList from '../../../components/TemplateList.vue'
+import api from '@/lib/axios'
+import TemplateList from '@/components/TemplateList.vue'
 
 const users = ref<any[]>([])
 const roles = ref<any[]>([])

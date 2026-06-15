@@ -3,8 +3,8 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import Card from 'primevue/card'
 import Button from 'primevue/button'
-import api from '../../../lib/axios'
-import TemplateList from '../../../components/TemplateList.vue'
+import api from '@/lib/axios'
+import TemplateList from '@/components/TemplateList.vue'
 
 const router = useRouter()
 const tenantsCount = ref(0)

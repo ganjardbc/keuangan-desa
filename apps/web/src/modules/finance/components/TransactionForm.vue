@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
-import { useFinanceStore } from '../stores/finance'
-import { useProjectStore } from '../stores/project'
+import { useFinanceStore } from '@/modules/finance/stores/finance'
+import { useProjectStore } from '@/modules/finance/stores/project'
 import InputText from 'primevue/inputtext'
 import InputNumber from 'primevue/inputnumber'
 import Select from 'primevue/select'

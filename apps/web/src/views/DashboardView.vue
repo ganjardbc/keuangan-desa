@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { useAuthStore } from '../modules/auth/stores/auth'
+import { useAuthStore } from '@/modules/auth/stores/auth'
 import Button from 'primevue/button'
 
 const authStore = useAuthStore()

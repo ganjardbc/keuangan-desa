@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Dialog from 'primevue/dialog'
-import TransactionForm from './TransactionForm.vue'
+import TransactionForm from '@/modules/finance/components/TransactionForm.vue'
 
 defineProps<{
   editData: any

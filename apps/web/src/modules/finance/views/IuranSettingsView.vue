@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
-import { useJenisIuranStore, type JenisIuran } from '../stores/jenis-iuran'
-import { useAuthStore } from '../../../modules/auth/stores/auth'
-import TemplateList from '../../../components/TemplateList.vue'
+import {
+  useJenisIuranStore,
+  type JenisIuran,
+} from '@/modules/finance/stores/jenis-iuran'
+import { useAuthStore } from '@/modules/auth/stores/auth'
+import TemplateList from '@/components/TemplateList.vue'
 import Card from 'primevue/card'
 import Button from 'primevue/button'
 import Tag from 'primevue/tag'
 import Paginator from 'primevue/paginator'
 
 // Import new Dialog components
-import JenisIuranDialog from '../components/JenisIuranDialog.vue'
-import ConfirmDeleteDialog from '../components/ConfirmDeleteDialog.vue'
+import JenisIuranDialog from '@/modules/finance/components/JenisIuranDialog.vue'
+import ConfirmDeleteDialog from '@/modules/finance/components/ConfirmDeleteDialog.vue'
 
 const jenisIuranStore = useJenisIuranStore()
 const authStore = useAuthStore()

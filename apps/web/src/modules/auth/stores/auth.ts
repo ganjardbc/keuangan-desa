@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import api from '../../../lib/axios'
+import api from '@/lib/axios'
 
 export interface User {
   id: string
@@ -27,6 +27,7 @@ export const useAuthStore = defineStore('auth', () => {
   )
   const loading = ref(false)
   const error = ref<string | null>(null)
+  const deviceType = ref<'mobile' | 'tablet' | 'web'>('web')
 
   const isAuthenticated = computed(() => !!token.value)
   const userRole = computed(() => user.value?.role || 'WARGA')
@@ -110,5 +111,6 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     register,
     logout,
+    deviceType,
   }
 })
