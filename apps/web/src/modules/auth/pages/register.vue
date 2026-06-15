@@ -65,10 +65,7 @@
         <Divider />
 
         <!-- Buat Tenant Baru -->
-        <div
-          v-if="isNewTenant"
-          class="space-y-4"
-        >
+        <div v-if="isNewTenant" class="space-y-4">
           <p
             class="text-xs font-bold text-primary-600 uppercase tracking-wider"
           >

@@ -5,11 +5,11 @@
   </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useLogAuditStore } from '@/modules/log-audit/stores';
+import { ref } from 'vue'
+import { useLogAuditStore } from '@/modules/log-audit/stores'
 
-const logAuditStore = useLogAuditStore();
-const message = ref(logAuditStore.message);
+const logAuditStore = useLogAuditStore()
+const message = ref(logAuditStore.message)
 </script>
 
 <style scoped>
@@ -17,4 +17,3 @@ h1 {
   color: red;
 }
 </style>
-

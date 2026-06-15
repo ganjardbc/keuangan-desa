@@ -5,11 +5,11 @@
   </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useKasStore } from '@/modules/kas/stores';
+import { ref } from 'vue'
+import { useKasStore } from '@/modules/kas/stores'
 
-const kasStore = useKasStore();
-const message = ref(kasStore.message);
+const kasStore = useKasStore()
+const message = ref(kasStore.message)
 </script>
 
 <style scoped>
@@ -17,4 +17,3 @@ h1 {
   color: red;
 }
 </style>
-

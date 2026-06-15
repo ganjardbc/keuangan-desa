@@ -5,11 +5,11 @@
   </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useWargaStore } from '@/modules/warga/stores';
+import { ref } from 'vue'
+import { useWargaStore } from '@/modules/warga/stores'
 
-const wargaStore = useWargaStore();
-const message = ref(wargaStore.message);
+const wargaStore = useWargaStore()
+const message = ref(wargaStore.message)
 </script>
 
 <style scoped>
@@ -17,4 +17,3 @@ h1 {
   color: red;
 }
 </style>
-

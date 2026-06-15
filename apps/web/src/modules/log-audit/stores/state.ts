@@ -1,7 +1,7 @@
 export function state() {
-	return {
+  return {
     message: 'Hello World',
 
-		// Add your state properties here
-	};
+    // Add your state properties here
+  }
 }

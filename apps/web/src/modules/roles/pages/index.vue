@@ -7,7 +7,7 @@
 
 <script setup lang="ts">
 // ...existing code...
-import HelloWorld from '@/modules/roles/components/HelloWorld.vue';
+import HelloWorld from '@/modules/roles/components/HelloWorld.vue'
 </script>
 
 <style scoped>

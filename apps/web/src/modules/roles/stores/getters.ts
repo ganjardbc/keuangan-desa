@@ -1,3 +1,3 @@
 export const getters = {
-	// Add your getters here
-};
+  // Add your getters here
+}

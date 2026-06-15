@@ -5,11 +5,11 @@
   </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useProjekStore } from '@/modules/projek/stores';
+import { ref } from 'vue'
+import { useProjekStore } from '@/modules/projek/stores'
 
-const projekStore = useProjekStore();
-const message = ref(projekStore.message);
+const projekStore = useProjekStore()
+const message = ref(projekStore.message)
 </script>
 
 <style scoped>
@@ -17,4 +17,3 @@ h1 {
   color: red;
 }
 </style>
-

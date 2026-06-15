@@ -5,11 +5,11 @@
   </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useRekapIuranStore } from '@/modules/rekap-iuran/stores';
+import { ref } from 'vue'
+import { useRekapIuranStore } from '@/modules/rekap-iuran/stores'
 
-const rekapIuranStore = useRekapIuranStore();
-const message = ref(rekapIuranStore.message);
+const rekapIuranStore = useRekapIuranStore()
+const message = ref(rekapIuranStore.message)
 </script>
 
 <style scoped>
@@ -17,4 +17,3 @@ h1 {
   color: red;
 }
 </style>
-

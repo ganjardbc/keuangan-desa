@@ -1,3 +1,3 @@
 export const actions = {
-	// Add your actions here
-};
+  // Add your actions here
+}

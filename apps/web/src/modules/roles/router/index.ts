@@ -1,11 +1,9 @@
 import {
   PREFIX_ROUTE_PATH,
   PREFIX_ROUTE_NAME,
-} from '@/modules/roles/services/constants.ts';
+} from '@/modules/roles/services/constants.ts'
 
-import {
-  PERMISSIONS,
-} from '@/modules/roles/services/rbac.ts';
+import { PERMISSIONS } from '@/modules/roles/services/rbac.ts'
 
 export default [
   {
@@ -27,7 +25,7 @@ export default [
           route: PREFIX_ROUTE_PATH,
           isActive: true,
         },
-      ]
-    }
+      ],
+    },
   },
-];
+]
