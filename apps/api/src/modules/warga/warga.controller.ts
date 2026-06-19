@@ -32,20 +32,20 @@ export class WargaController {
   constructor(private readonly wargaService: WargaService) {}
 
   @Get()
-  @RequirePermission('warga:read')
+  @RequirePermission('warga.read')
   async findAll(@Request() req: RequestWithUser) {
     return this.wargaService.findAll(req.user.tenantId);
   }
 
   @Post()
-  @RequirePermission('warga:write')
+  @RequirePermission('warga.create')
   @Audit('TAMBAH_WARGA')
   async create(@Body() body: any, @Request() req: RequestWithUser) {
     return this.wargaService.create(body, req.user.tenantId);
   }
 
   @Put(':id')
-  @RequirePermission('warga:write')
+  @RequirePermission('warga.update')
   @Audit('UBAH_WARGA')
   async update(
     @Param('id') id: string,
@@ -56,20 +56,20 @@ export class WargaController {
   }
 
   @Delete(':id')
-  @RequirePermission('warga:write')
+  @RequirePermission('warga.delete')
   @Audit('HAPUS_WARGA')
   async delete(@Param('id') id: string, @Request() req: RequestWithUser) {
     return this.wargaService.delete(id, req.user.tenantId);
   }
 
   @Patch(':id/toggle')
-  @RequirePermission('warga:write')
+  @RequirePermission('warga.update')
   async toggleStatus(@Param('id') id: string, @Request() req: RequestWithUser) {
     return this.wargaService.toggleStatus(id, req.user.tenantId);
   }
 
   @Post('pembayaran/bulk-all')
-  @RequirePermission('warga:write')
+  @RequirePermission('rekap-iuran.create')
   @Audit('CATAT_PEMBAYARAN_BULK_ALL')
   async recordBulkAllPayment(
     @Body() body: any,
@@ -83,14 +83,14 @@ export class WargaController {
   }
 
   @Post('iuran/bulk')
-  @RequirePermission('warga:write')
+  @RequirePermission('warga.update')
   @Audit('PETAKAN_IURAN_BULK')
   async assignIuranBulk(@Body() body: any, @Request() req: RequestWithUser) {
     return this.wargaService.assignIuranBulk(body, req.user.tenantId);
   }
 
   @Post(':wargaId/iuran')
-  @RequirePermission('warga:write')
+  @RequirePermission('warga.update')
   async assignIuran(
     @Param('wargaId') wargaId: string,
     @Body() body: any,
@@ -100,7 +100,7 @@ export class WargaController {
   }
 
   @Delete(':wargaId/iuran/:jenisIuranId')
-  @RequirePermission('warga:write')
+  @RequirePermission('warga.update')
   async unassignIuran(
     @Param('wargaId') wargaId: string,
     @Param('jenisIuranId') jenisIuranId: string,
@@ -114,7 +114,7 @@ export class WargaController {
   }
 
   @Get(':wargaId/iuran')
-  @RequirePermission('warga:read')
+  @RequirePermission('warga.read')
   async getWargaIuran(
     @Param('wargaId') wargaId: string,
     @Request() req: RequestWithUser,
@@ -123,7 +123,7 @@ export class WargaController {
   }
 
   @Post(':wargaId/pembayaran')
-  @RequirePermission('warga:write')
+  @RequirePermission('rekap-iuran.create')
   @Audit('CATAT_PEMBAYARAN')
   async recordPayment(
     @Param('wargaId') wargaId: string,
@@ -139,7 +139,7 @@ export class WargaController {
   }
 
   @Post(':wargaId/pembayaran/bulk')
-  @RequirePermission('warga:write')
+  @RequirePermission('rekap-iuran.create')
   @Audit('CATAT_PEMBAYARAN_BULK')
   async recordBulkPayment(
     @Param('wargaId') wargaId: string,
@@ -155,7 +155,7 @@ export class WargaController {
   }
 
   @Get('rekap-iuran/:year')
-  @RequirePermission('warga:read')
+  @RequirePermission('rekap-iuran.read')
   async getRekapIuran(
     @Param('year') year: string,
     @Request() req: RequestWithUser,

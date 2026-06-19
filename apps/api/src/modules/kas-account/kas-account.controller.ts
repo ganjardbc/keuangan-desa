@@ -20,19 +20,19 @@ export class KasAccountController {
   constructor(private readonly kasAccountService: KasAccountService) {}
 
   @Get()
-  @RequirePermission('transaction:read')
+  @RequirePermission('kas.read')
   async findAll(@Request() req: any) {
     return this.kasAccountService.findAll(req.user.tenantId);
   }
 
   @Post()
-  @RequirePermission('transaction:create')
+  @RequirePermission('kas.create')
   async create(@Body() body: any, @Request() req: any) {
     return this.kasAccountService.create(body, req.user.tenantId);
   }
 
   @Put(':id')
-  @RequirePermission('transaction:create')
+  @RequirePermission('kas.update')
   async update(
     @Param('id') id: string,
     @Body() body: any,
@@ -42,7 +42,7 @@ export class KasAccountController {
   }
 
   @Delete(':id')
-  @RequirePermission('transaction:create')
+  @RequirePermission('kas.delete')
   async delete(@Param('id') id: string, @Request() req: any) {
     return this.kasAccountService.delete(id, req.user.tenantId);
   }

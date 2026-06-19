@@ -21,13 +21,13 @@ export class TenantController {
   constructor(private readonly tenantService: TenantService) {}
 
   @Get('settings')
-  @RequirePermission('transaction:read')
+  @RequirePermission('kuitansi.read')
   async getSettings(@Request() req: any) {
     return this.tenantService.getSettings(req.user.tenantId);
   }
 
   @Put('settings')
-  @RequirePermission('transaction:create')
+  @RequirePermission('kuitansi.update')
   @Audit('UBAH_PENGATURAN_KUITANSI')
   async updateSettings(@Body() body: any, @Request() req: any) {
     return this.tenantService.updateSettings(req.user.tenantId, body);

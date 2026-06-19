@@ -99,7 +99,7 @@ const formatCurrency = (val: number) => {
   >
     <template #actions>
       <Button
-        v-if="authStore.hasPermission('warga:write')"
+        v-if="authStore.hasPermission('iuran.create')"
         label="Tambah Iuran"
         icon="pi pi-plus"
         @click="openAddDialog"
@@ -130,10 +130,14 @@ const formatCurrency = (val: number) => {
             </p>
 
             <div
-              v-if="authStore.hasPermission('warga:write')"
+              v-if="
+                authStore.hasPermission('iuran.update') ||
+                authStore.hasPermission('iuran.delete')
+              "
               class="flex items-center gap-2 mt-6 border-t border-slate-100 dark:border-zinc-800 pt-4"
             >
               <Button
+                v-if="authStore.hasPermission('iuran.update')"
                 icon="pi pi-pencil"
                 label="Edit"
                 severity="secondary"
@@ -143,6 +147,7 @@ const formatCurrency = (val: number) => {
                 @click="openEditDialog(item)"
               />
               <Button
+                v-if="authStore.hasPermission('iuran.delete')"
                 icon="pi pi-trash"
                 severity="danger"
                 size="small"

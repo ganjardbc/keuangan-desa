@@ -412,7 +412,7 @@ const getTooltipText = (warga: any, monthVal: number) => {
           class="min-w-[120px]"
         />
         <Button
-          v-if="authStore.hasPermission('warga:write')"
+          v-if="authStore.hasPermission('rekap-iuran.create')"
           label="Bayar Massal"
           icon="pi pi-users"
           severity="primary"
@@ -714,7 +714,7 @@ const getTooltipText = (warga: any, monthVal: number) => {
               </span>
               <Button
                 v-if="
-                  authStore.hasPermission('warga:write') &&
+                  authStore.hasPermission('rekap-iuran.create') &&
                   getWargaStats(warga).percentage < 100
                 "
                 icon="pi pi-bolt"
@@ -841,7 +841,7 @@ const getTooltipText = (warga: any, monthVal: number) => {
     :year="selectedYear"
     :kas-accounts="financeStore.kasAccounts"
     :loading="submitLoading"
-    :has-write-permission="authStore.hasPermission('warga:write')"
+    :has-write-permission="authStore.hasPermission('rekap-iuran.create')"
     @pay="handlePay"
     @send-wa="triggerWhatsAppPreview"
   />

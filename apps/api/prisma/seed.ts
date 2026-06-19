@@ -149,12 +149,6 @@ async function main() {
 
     // Admin: User Management
     { name: 'admin:users', description: 'Mengelola data pengguna' },
-
-    // Legacy permissions (backward compatibility)
-    { name: 'transaction:create', description: '[Legacy] Membuat transaksi kas baru' },
-    { name: 'transaction:read', description: '[Legacy] Melihat riwayat transaksi kas' },
-    { name: 'warga:write', description: '[Legacy] Mengelola data profil warga dan iuran' },
-    { name: 'warga:read', description: '[Legacy] Melihat data warga' },
   ];
 
   const createdPermissions: Record<string, { id: string; name: string }> = {};
@@ -198,8 +192,7 @@ async function main() {
     'profile.read', 'profile.update',
     'settings.profile.read', 'settings.profile.update',
     'settings.password.update', 'settings.email.update',
-    // Legacy
-    'transaction:create', 'transaction:read', 'warga:write', 'warga:read',
+    'settings.site.update', 'settings.account.deactivate',
   ]);
 
   // KETUA_RT: read-only access + report export
@@ -217,8 +210,7 @@ async function main() {
     'profile.read', 'profile.update',
     'settings.profile.read', 'settings.profile.update',
     'settings.password.update', 'settings.email.update',
-    // Legacy
-    'transaction:read', 'warga:read',
+    'settings.site.update', 'settings.account.deactivate',
   ]);
 
   // SEKRETARIS_RT: read + limited write (warga, iuran, kuitansi)
@@ -236,8 +228,7 @@ async function main() {
     'profile.read', 'profile.update',
     'settings.profile.read', 'settings.profile.update',
     'settings.password.update', 'settings.email.update',
-    // Legacy
-    'transaction:read', 'warga:read',
+    'settings.site.update', 'settings.account.deactivate',
   ]);
 
   // KETUA_RW: read-only + report export (higher-level oversight)
@@ -255,8 +246,7 @@ async function main() {
     'profile.read', 'profile.update',
     'settings.profile.read', 'settings.profile.update',
     'settings.password.update', 'settings.email.update',
-    // Legacy
-    'transaction:read',
+    'settings.site.update', 'settings.account.deactivate',
   ]);
 
   // WARGA: minimal self-service access
@@ -270,8 +260,7 @@ async function main() {
     'profile.read', 'profile.update',
     'settings.profile.read', 'settings.profile.update',
     'settings.password.update', 'settings.email.update',
-    // Legacy
-    'transaction:read',
+    'settings.site.update', 'settings.account.deactivate',
   ]);
 
   console.log('RolePermissions mapped.');
