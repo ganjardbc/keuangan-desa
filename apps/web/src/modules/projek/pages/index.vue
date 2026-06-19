@@ -6,8 +6,6 @@ import TemplateList from '@/components/TemplateList.vue'
 import Card from 'primevue/card'
 import Button from 'primevue/button'
 import Tag from 'primevue/tag'
-import IconField from 'primevue/iconfield'
-import InputIcon from 'primevue/inputicon'
 import InputText from 'primevue/inputtext'
 import Paginator from 'primevue/paginator'
 
@@ -163,18 +161,27 @@ const formatDate = (dateVal?: string) => {
     title="Anggaran Kegiatan & Proyek"
     description="Kelola rencana anggaran biaya (RAB) dan serapan dana aktual proyek desa"
   >
-    <template #actions>
-      <IconField>
-        <InputIcon class="pi pi-search" />
-        <InputText v-model="searchQuery" placeholder="Cari proyek..." fluid />
-      </IconField>
-      <Button
-        v-if="authStore.hasPermission('transaction:create')"
-        label="Buat Proyek"
-        icon="pi pi-plus"
-        @click="openAddDialog"
-      />
-    </template>
+    <!-- Toolbar -->
+    <div
+      class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto"
+    >
+      <div class="relative flex-1 flex items-center">
+        <InputGroup>
+          <InputText v-model="searchQuery" placeholder="Cari projek..." fluid />
+          <InputGroupAddon>
+            <i class="pi pi-search text-slate-400" />
+          </InputGroupAddon>
+        </InputGroup>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <Button
+          v-if="authStore.hasPermission('projek.create')"
+          label="Buat Proyek"
+          icon="pi pi-plus"
+          @click="openAddDialog"
+        />
+      </div>
+    </div>
 
     <!-- Project List Grid -->
     <div v-if="paginatedProjects.length > 0" class="space-y-6">
@@ -197,14 +204,14 @@ const formatDate = (dateVal?: string) => {
                   @click="openDetailsDialog(project)"
                 />
                 <Button
-                  v-if="authStore.hasPermission('transaction:create')"
+                  v-if="authStore.hasPermission('projek.update')"
                   icon="pi pi-pencil"
                   severity="secondary"
                   size="small"
                   @click="openEditDialog(project)"
                 />
                 <Button
-                  v-if="authStore.hasPermission('transaction:create')"
+                  v-if="authStore.hasPermission('projek.delete')"
                   icon="pi pi-trash"
                   severity="danger"
                   size="small"

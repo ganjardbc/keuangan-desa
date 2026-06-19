@@ -2,8 +2,8 @@
 import { ref, onMounted, computed, watch } from 'vue'
 import { useRekapIuranStore } from '@/modules/rekap-iuran/stores'
 import { useAuthStore } from '@/modules/auth/stores/auth'
-import { useFinanceStore } from '@/modules/finance-old/stores/finance'
-import { useJenisIuranStore } from '@/modules/finance-old/stores/jenis-iuran'
+import { useTransactionsStore } from '@/modules/transactions/stores'
+import { useIuranStore } from '@/modules/iuran/stores'
 import TemplateList from '@/components/TemplateList.vue'
 import Button from 'primevue/button'
 import Select from 'primevue/select'
@@ -20,8 +20,8 @@ import WaPreviewDialog from '@/modules/rekap-iuran/components/WaPreviewDialog.vu
 
 const rekapIuranStore = useRekapIuranStore()
 const authStore = useAuthStore()
-const financeStore = useFinanceStore()
-const jenisIuranStore = useJenisIuranStore()
+const financeStore = useTransactionsStore()
+const jenisIuranStore = useIuranStore()
 
 // Error states
 const errorMessage = ref('')

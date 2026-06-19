@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import { useIuranStore } from '@/modules/iuran/stores'
 import { useAuthStore } from '@/modules/auth/stores/auth'
 import TemplateList from '@/components/TemplateList.vue'
@@ -7,6 +7,7 @@ import Card from 'primevue/card'
 import Button from 'primevue/button'
 import Tag from 'primevue/tag'
 import Paginator from 'primevue/paginator'
+import InputText from 'primevue/inputtext'
 
 // Import new Dialog components
 import JenisIuranDialog from '@/modules/iuran/components/JenisIuranDialog.vue'
@@ -27,17 +28,30 @@ const deleteIuranId = ref<string | null>(null)
 
 const periods = ['BULANAN', 'TAHUNAN', 'INSIDENTAL']
 
+const searchQuery = ref('')
 const first = ref(0)
 const rows = ref(6)
 
 const paginatedJenisIuranList = computed(() => {
   const start = first.value
   const end = first.value + rows.value
-  return iuranStore.jenisIuranList.slice(start, end)
+  return filteredJenisIuranList.value.slice(start, end)
+})
+
+watch(searchQuery, () => {
+  first.value = 0
 })
 
 onMounted(() => {
   iuranStore.fetchJenisIuran()
+})
+
+const filteredJenisIuranList = computed(() => {
+  if (!searchQuery.value) return iuranStore.jenisIuranList
+  const q = searchQuery.value.toLowerCase()
+  return iuranStore.jenisIuranList.filter((item) =>
+    item.name.toLowerCase().includes(q),
+  )
 })
 
 const openAddDialog = () => {
@@ -97,14 +111,27 @@ const formatCurrency = (val: number) => {
     title="Konfigurasi Jenis Iuran"
     description="Atur kategori pungutan iuran wajib warga"
   >
-    <template #actions>
-      <Button
-        v-if="authStore.hasPermission('iuran.create')"
-        label="Tambah Iuran"
-        icon="pi pi-plus"
-        @click="openAddDialog"
-      />
-    </template>
+    <!-- Toolbar -->
+    <div
+      class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto"
+    >
+      <div class="relative flex-1 flex items-center">
+        <InputGroup>
+          <InputText v-model="searchQuery" placeholder="Cari iuran..." fluid />
+          <InputGroupAddon>
+            <i class="pi pi-search text-slate-400" />
+          </InputGroupAddon>
+        </InputGroup>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <Button
+          v-if="authStore.hasPermission('iuran.create')"
+          label="Tambah Iuran"
+          icon="pi pi-plus"
+          @click="openAddDialog"
+        />
+      </div>
+    </div>
 
     <!-- Grid of Tariffs -->
     <div v-if="paginatedJenisIuranList.length > 0" class="space-y-6">
@@ -162,7 +189,7 @@ const formatCurrency = (val: number) => {
       <Paginator
         v-model:first="first"
         v-model:rows="rows"
-        :total-records="iuranStore.jenisIuranList.length"
+        :total-records="filteredJenisIuranList.length"
         :rows-per-page-options="[3, 6, 9, 12]"
         template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
         class="mt-6 !bg-transparent !border-0"

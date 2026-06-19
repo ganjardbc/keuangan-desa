@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
 import { useTransactionsStore } from '@/modules/transactions/stores'
-import { useProjectStore } from '@/modules/finance-old/stores/project'
+import { useProjekStore } from '@/modules/projek/stores'
 import InputText from 'primevue/inputtext'
 import InputNumber from 'primevue/inputnumber'
 import Select from 'primevue/select'
@@ -15,7 +15,7 @@ const props = defineProps<{
 const emit = defineEmits(['saved', 'cancel'])
 
 const transactionsStore = useTransactionsStore()
-const projectStore = useProjectStore()
+const projectStore = useProjekStore()
 
 // State Form
 const title = ref('')

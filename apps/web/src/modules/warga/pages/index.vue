@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
 import { useWargaStore } from '@/modules/warga/stores'
-import { useJenisIuranStore } from '@/modules/finance-old/stores/jenis-iuran'
+import { useIuranStore } from '@/modules/iuran/stores'
 import { useAuthStore } from '@/modules/auth/stores/auth'
 import TemplateList from '@/components/TemplateList.vue'
 import Button from 'primevue/button'
@@ -17,7 +17,7 @@ import IuranMappingDialog from '../components/IuranMappingDialog.vue'
 import BulkIuranMappingDialog from '../components/BulkIuranMappingDialog.vue'
 
 const wargaStore = useWargaStore()
-const jenisIuranStore = useJenisIuranStore()
+const jenisIuranStore = useIuranStore()
 const authStore = useAuthStore()
 
 // State Dialogs

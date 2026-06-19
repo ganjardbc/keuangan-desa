@@ -33,8 +33,8 @@
       <DashboardSummaryStats
         :total-warga="totalWargaCount"
         :active-warga="activeWargaCount"
-        :total-pemasukan="financeStore.totalPemasukan"
-        :total-pengeluaran="financeStore.totalPengeluaran"
+        :total-pemasukan="financeStore.stats.totalPemasukan"
+        :total-pengeluaran="financeStore.stats.totalPengeluaran"
         :last-mutation="financeStore.transactions[0] || null"
       />
     </div>
@@ -48,12 +48,12 @@
 import { onMounted, ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/modules/auth/stores/auth'
-import { useFinanceStore } from '@/modules/finance-old/stores/finance.ts'
+import { useTransactionsStore } from '@/modules/transactions/stores'
 import { useWargaStore } from '@/modules/warga/stores'
 
 import Button from 'primevue/button'
 import TemplateList from '@/components/TemplateList.vue'
-import StatsCards from '@/modules/finance-old/components/StatsCards.vue'
+import StatsCards from '@/modules/transactions/components/StatsCards.vue'
 
 import MonthlyCashFlowChart from '../components/MonthlyCashFlowChart.vue'
 import FinanceCategoryChart from '../components/FinanceCategoryChart.vue'
@@ -61,7 +61,7 @@ import DashboardSummaryStats from '../components/DashboardSummaryStats.vue'
 import PrintReportDialog from '../components/PrintReportDialog.vue'
 
 const authStore = useAuthStore()
-const financeStore = useFinanceStore()
+const financeStore = useTransactionsStore()
 const wargaStore = useWargaStore()
 const router = useRouter()
 
