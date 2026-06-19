@@ -70,10 +70,13 @@ async function main() {
   // 3. Create Permissions
   // All RBAC permissions from apps/web/src/modules/*/services/rbac.ts
   const permissions = [
-    // Dashboard
-    { name: 'dashboard.view', description: 'Melihat halaman dashboard' },
+  // Dashboard (non-admin / warga only)
+    { name: 'dashboard.view', description: 'Melihat halaman dashboard (khusus warga)' },
     { name: 'reports.view', description: 'Melihat halaman laporan' },
     { name: 'report:export', description: 'Mengunduh laporan PDF/Excel' },
+
+    // Overview (admin-level roles only)
+    { name: 'overview.view', description: 'Melihat halaman overview ringkasan keuangan (admin)' },
 
     // Transactions
     { name: 'transactions.read', description: 'Melihat riwayat transaksi' },
@@ -178,8 +181,9 @@ async function main() {
   await assignPermissions(roleSuperAdmin.id, allPermNames);
 
   // BENDAHARA: full access to finance, warga, iuran, projek, kas, kuitansi, rekap, + self-service
+  // Gets overview.view (admin page) but NOT dashboard.view (warga-only page)
   await assignPermissions(roleBendahara.id, [
-    'dashboard.view', 'reports.view', 'report:export',
+    'overview.view', 'reports.view', 'report:export',
     'transactions.read', 'transactions.create', 'transactions.update', 'transactions.delete',
     'kas.read', 'kas.create', 'kas.update', 'kas.delete',
     'warga.read', 'warga.create', 'warga.update', 'warga.delete',
@@ -196,8 +200,9 @@ async function main() {
   ]);
 
   // KETUA_RT: read-only access + report export
+  // Gets overview.view (admin page) but NOT dashboard.view (warga-only page)
   await assignPermissions(roleRT.id, [
-    'dashboard.view', 'reports.view', 'report:export',
+    'overview.view', 'reports.view', 'report:export',
     'transactions.read',
     'kas.read',
     'warga.read',
@@ -214,8 +219,9 @@ async function main() {
   ]);
 
   // SEKRETARIS_RT: read + limited write (warga, iuran, kuitansi)
+  // Gets overview.view (admin page) but NOT dashboard.view (warga-only page)
   await assignPermissions(roleSekretaris.id, [
-    'dashboard.view', 'reports.view', 'report:export',
+    'overview.view', 'reports.view', 'report:export',
     'transactions.read',
     'kas.read',
     'warga.read', 'warga.create', 'warga.update',
@@ -232,8 +238,9 @@ async function main() {
   ]);
 
   // KETUA_RW: read-only + report export (higher-level oversight)
+  // Gets overview.view (admin page) but NOT dashboard.view (warga-only page)
   await assignPermissions(roleRW.id, [
-    'dashboard.view', 'reports.view', 'report:export',
+    'overview.view', 'reports.view', 'report:export',
     'transactions.read',
     'kas.read',
     'warga.read',
@@ -250,6 +257,7 @@ async function main() {
   ]);
 
   // WARGA: minimal self-service access
+  // Gets dashboard.view (warga-only page) but NOT overview.view (admin page)
   await assignPermissions(roleWarga.id, [
     'dashboard.view', 'reports.view',
     'transactions.read',

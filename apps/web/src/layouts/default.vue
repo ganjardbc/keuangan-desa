@@ -129,13 +129,13 @@
 
           <div class="default-layout__header-right">
             <UiSidebarOutlet
-              v-if="ENABLE_OUTLET_SWITCHER"
+              v-if="ENABLE_OUTLET_SWITCHER && isUserNotAdmin()"
               :is-collapsed="isSmallSidebar"
               @navigate="isMobile ? handleOpenSidebar() : null"
             />
 
             <Divider
-              v-if="ENABLE_OUTLET_SWITCHER"
+              v-if="ENABLE_OUTLET_SWITCHER && isUserNotAdmin()"
               layout="vertical"
               class="mx-2!"
             />
@@ -181,6 +181,7 @@ import { useDarkMode } from '@/composables/useDarkMode.ts'
 
 import { storeToRefs } from 'pinia'
 import { useAuthStore } from '@/modules/auth/stores/index.ts'
+import { isUserNotAdmin } from '@/helpers/auth.ts'
 
 import UiSidebarMenu from '@/components/UiSidebarMenu.vue'
 import UiSidebarProfile from '@/components/UiSidebarProfile.vue'

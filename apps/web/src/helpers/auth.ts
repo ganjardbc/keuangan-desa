@@ -82,7 +82,7 @@ export const getPermissions = () => {
 }
 
 export const isHasPermission = (permission: string) => {
-  const defaultOfPermissions: string[] = ['dashboard.view', 'reports.view']
+  const defaultOfPermissions: string[] = []
   const permissions = [...getPermissions(), ...defaultOfPermissions]
   return permissions.includes(permission)
 }

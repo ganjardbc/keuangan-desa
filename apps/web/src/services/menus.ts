@@ -4,6 +4,10 @@ const DEFAULT_FEATURE_FLAG = true
 import { PREFIX_ROUTE_PATH as PRP_DASHBOARD } from '@/modules/dashboard/services/constants'
 import { PERMISSIONS as DASHBOARD_PERMISSIONS } from '@/modules/dashboard/services/rbac.ts'
 
+// Overview
+import { PREFIX_ROUTE_PATH as PRP_OVERVIEW } from '@/modules/overview/services/constants'
+import { PERMISSIONS as OVERVIEW_PERMISSIONS } from '@/modules/overview/services/rbac.ts'
+
 // Admin Management
 import { PREFIX_ROUTE_PATH as PRP_TENANTS } from '@/modules/tenants/services/constants'
 import { PERMISSIONS as TENANTS_PERMISSIONS } from '@/modules/tenants/services/rbac.ts'
@@ -40,6 +44,15 @@ export default [
     featureFlag: DEFAULT_FEATURE_FLAG,
     permissions: DASHBOARD_PERMISSIONS,
     route: PRP_DASHBOARD,
+  },
+
+  // Overview
+  {
+    icon: 'pi pi-chart-line',
+    label: 'Overview',
+    featureFlag: DEFAULT_FEATURE_FLAG,
+    permissions: OVERVIEW_PERMISSIONS,
+    route: PRP_OVERVIEW,
   },
 
   // Super Admin Menus
