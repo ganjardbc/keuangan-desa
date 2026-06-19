@@ -3,12 +3,12 @@
     v-model:visible="visible"
     header="Cetak Laporan Bulanan"
     modal
-    class="w-full max-w-sm bg-white border border-slate-200 rounded-2xl text-slate-900"
+    class="w-full max-w-sm bg-white dark:bg-dark-secondary border border-slate-200 dark:border-zinc-800 rounded-2xl text-slate-900 dark:text-zinc-100"
   >
     <div class="space-y-4 pt-4">
       <div class="flex flex-col gap-2">
         <label
-          class="text-xs font-semibold text-slate-500 uppercase tracking-wider"
+          class="text-xs font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider"
           >Pilih Bulan</label
         >
         <Select
@@ -17,21 +17,21 @@
           option-value="value"
           option-label="name"
           placeholder="Pilih Bulan"
-          class="w-full !bg-white !border-slate-200 !text-slate-900 rounded-xl text-sm"
+          class="w-full !bg-white dark:!bg-dark !border-slate-200 dark:!border-zinc-800 !text-slate-900 dark:!text-zinc-100 rounded-xl text-sm"
           required
         />
       </div>
 
       <div class="flex flex-col gap-2">
         <label
-          class="text-xs font-semibold text-slate-500 uppercase tracking-wider"
+          class="text-xs font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider"
           >Pilih Tahun</label
         >
         <Select
           v-model="printYear"
           :options="years"
           placeholder="Pilih Tahun"
-          class="w-full !bg-white !border-slate-200 !text-slate-900 rounded-xl text-sm"
+          class="w-full !bg-white dark:!bg-dark !border-slate-200 dark:!border-zinc-800 !text-slate-900 dark:!text-zinc-100 rounded-xl text-sm"
           required
         />
       </div>

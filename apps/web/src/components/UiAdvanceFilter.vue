@@ -36,4 +36,6 @@
     </div>
   </Popover>
 </template>
-<script setup></script>
+<script setup>
+defineEmits(['reset', 'apply'])
+</script>

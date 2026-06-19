@@ -1,24 +1,25 @@
 import api from '@/plugins/axios.ts'
 
-export const getListusers = async (data: any, options: any = {}) => {
-  return await api.get('/api/users', { params: data, ...(options || {}) })
+export const getUsers = async () => {
+  return await api.get('/admin/users')
 }
 
-export const getDetailusers = async (
-  id: string | number,
-  options: any = {},
-) => {
-  return await api.get(`/api/users/${id}`, { ...(options || {}) })
+export const getRoles = async () => {
+  return await api.get('/admin/roles')
 }
 
-export const postusers = async (data: any, options: any = {}) => {
-  return await api.post(`/api/users`, data, { ...(options || {}) })
+export const getTenants = async () => {
+  return await api.get('/admin/tenants')
 }
 
-export const putusers = async (
-  id: string | number,
-  data: any,
-  options: any = {},
-) => {
-  return await api.put(`/api/users/${id}`, data, { ...(options || {}) })
+export const getUser = async (id: string) => {
+  return await api.get(`/admin/users/${id}`)
+}
+
+export const createUser = async (data: any) => {
+  return await api.post('/admin/users', data)
+}
+
+export const updateUser = async (id: string, data: any) => {
+  return await api.put(`/admin/users/${id}`, data)
 }

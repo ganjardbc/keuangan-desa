@@ -1,15 +1,13 @@
 <template>
-  <div
-    class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between"
-  >
-    <div>
-      <h3 class="text-sm font-bold text-slate-900 mb-1">
+  <UiCard class="flex flex-col justify-between">
+    <template #header>
+      <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">
         Tren Kas Bulanan ({{ new Date().getFullYear() }})
       </h3>
-      <p class="text-[11px] text-slate-500 mb-4">
+      <p class="text-[11px] text-slate-500 dark:text-gray-400 mb-0">
         Perbandingan total pemasukan dan pengeluaran warga per bulan.
       </p>
-    </div>
+    </template>
     <div class="h-80 w-full">
       <Chart
         type="bar"
@@ -18,16 +16,20 @@
         class="h-full w-full"
       />
     </div>
-  </div>
+  </UiCard>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
 import Chart from 'primevue/chart'
+import UiCard from '@/components/UiCard.vue'
+import { useDarkMode } from '@/composables/useDarkMode'
 
 const props = defineProps<{
   transactions: any[]
 }>()
+
+const { isDark } = useDarkMode()
 
 const months = [
   { value: 1, name: 'Januari' },
@@ -83,26 +85,32 @@ const barChartData = computed(() => {
   }
 })
 
-const barChartOptions = {
-  maintainAspectRatio: false,
-  aspectRatio: 0.8,
-  plugins: {
-    legend: {
-      labels: {
-        color: '#475569',
-        font: { family: 'Inter', weight: '600', size: 12 },
+const barChartOptions = computed(() => {
+  const textColor = isDark.value ? '#e2e8f0' : '#475569'
+  const subTextColor = isDark.value ? '#94a3b8' : '#64748b'
+  const gridColor = isDark.value ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9'
+
+  return {
+    maintainAspectRatio: false,
+    aspectRatio: 0.8,
+    plugins: {
+      legend: {
+        labels: {
+          color: textColor,
+          font: { family: 'Inter', weight: '600', size: 12 },
+        },
       },
     },
-  },
-  scales: {
-    x: {
-      ticks: { color: '#64748b', font: { family: 'Inter' } },
-      grid: { display: false },
+    scales: {
+      x: {
+        ticks: { color: subTextColor, font: { family: 'Inter' } },
+        grid: { display: false },
+      },
+      y: {
+        ticks: { color: subTextColor, font: { family: 'Inter' } },
+        grid: { color: gridColor },
+      },
     },
-    y: {
-      ticks: { color: '#64748b', font: { family: 'Inter' } },
-      grid: { color: '#f1f5f9' },
-    },
-  },
-}
+  }
+})
 </script>

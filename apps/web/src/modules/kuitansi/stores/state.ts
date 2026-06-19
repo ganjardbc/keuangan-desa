@@ -1,7 +1,10 @@
 export function state() {
   return {
-    message: 'Hello World',
-
-    // Add your state properties here
+    waReceiptTemplate: '',
+    pdfHeaderTemplate: '',
+    loading: false,
+    submitLoading: false,
+    error: null as string | null,
+    successMessage: null as string | null,
   }
 }

@@ -48,12 +48,12 @@
 import { onMounted, ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/modules/auth/stores/auth'
-import { useFinanceStore } from '@/modules/finance/stores/finance'
+import { useFinanceStore } from '@/modules/finance-old/stores/finance.ts'
 import { useWargaStore } from '@/modules/warga/stores'
 
 import Button from 'primevue/button'
 import TemplateList from '@/components/TemplateList.vue'
-import StatsCards from '@/modules/finance/components/StatsCards.vue'
+import StatsCards from '@/modules/finance-old/components/StatsCards.vue'
 
 import MonthlyCashFlowChart from '../components/MonthlyCashFlowChart.vue'
 import FinanceCategoryChart from '../components/FinanceCategoryChart.vue'

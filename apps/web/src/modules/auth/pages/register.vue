@@ -216,6 +216,6 @@ const handleRegister = async () => {
 @import '@/assets/styles/themes.css';
 
 .register-page {
-  @apply relative w-screen flex flex-col items-center h-screen overflow-y-auto py-8 px-6 rounded-none md:rounded-lg;
+  @apply relative w-screen flex flex-col items-center h-screen overflow-y-auto py-8 px-6 rounded-none;
 }
 </style>

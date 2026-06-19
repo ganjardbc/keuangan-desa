@@ -1,5 +1,5 @@
-export const READ = 'tenants.read'
-export const CREATE = 'tenants.create'
-export const DELETE = 'tenants.delete'
-export const UPDATE = 'tenants.update'
+export const READ = 'admin:tenants'
+export const CREATE = 'admin:tenants'
+export const DELETE = 'admin:tenants'
+export const UPDATE = 'admin:tenants'
 export const PERMISSIONS = [READ, CREATE, DELETE, UPDATE]

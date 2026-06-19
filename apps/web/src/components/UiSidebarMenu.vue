@@ -11,15 +11,16 @@
         @navigate="$emit('navigate')"
       >
         <!-- Submenu Items -->
-        <SubmenuContainer
-          v-for="child in item.menus"
-          v-if="item?.menus"
-          :key="child?.label"
-          :item="child"
-          :is-collapsed="isCollapsed"
-          :is-active="isActiveChild(child?.route || '')"
-          @navigate="$emit('navigate')"
-        />
+        <template v-if="item?.menus">
+          <SubmenuContainer
+            v-for="child in item.menus"
+            :key="child?.label"
+            :item="child"
+            :is-collapsed="isCollapsed"
+            :is-active="isActiveChild(child?.route || '')"
+            @navigate="$emit('navigate')"
+          />
+        </template>
       </MenuItem>
     </div>
   </div>
@@ -48,6 +49,8 @@ defineProps({
     default: false,
   },
 })
+
+defineEmits(['navigate'])
 
 const route = useRoute()
 

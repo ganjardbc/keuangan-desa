@@ -19,7 +19,7 @@ export interface User {
 }
 
 export const useAuthStore = defineStore('auth', () => {
-  const token = ref<string | null>(localStorage.getItem('token'))
+  const token = ref<string | null>(localStorage.getItem('APP_TOKEN'))
   const user = ref<User | null>(
     localStorage.getItem('user')
       ? JSON.parse(localStorage.getItem('user')!)

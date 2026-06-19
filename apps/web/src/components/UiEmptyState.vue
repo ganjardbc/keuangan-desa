@@ -29,6 +29,7 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
+  icon: 'pi pi-info-circle',
   title: 'Tidak ada data',
   description: 'Belum ada data yang tersedia untuk ditampilkan.',
 })

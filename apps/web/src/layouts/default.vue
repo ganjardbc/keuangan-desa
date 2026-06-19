@@ -187,7 +187,6 @@ import UiSidebarProfile from '@/components/UiSidebarProfile.vue'
 import UiSidebarNotification from '@/components/UiSidebarNotification.vue'
 import UiSidebarOutlet from '@/components/UiSidebarOutlet.vue'
 
-const ENABLE_DARKMODE_TOGGLE = false
 const ENABLE_NOTIFICATIONS = false
 const ENABLE_OUTLET_SWITCHER = true
 
@@ -205,7 +204,7 @@ const home = computed(() => ({
 }))
 
 // Dark mode
-const { isDark, toggleDarkMode, initializeTheme } = useDarkMode()
+const { initializeTheme } = useDarkMode()
 
 // Device type
 const authStore = useAuthStore()

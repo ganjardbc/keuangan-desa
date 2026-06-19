@@ -1,7 +1,14 @@
+export interface KasAccount {
+  id: string
+  name: string
+  accountNumber?: string
+  balance: number
+}
+
 export function state() {
   return {
-    message: 'Hello World',
-
-    // Add your state properties here
+    kasAccounts: [] as KasAccount[],
+    loading: false,
+    error: null as string | null,
   }
 }

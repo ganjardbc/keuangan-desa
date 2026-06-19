@@ -1,8 +1,8 @@
 <template>
   <InputGroup class="h-[42px]">
     <InputText
-      v-model="props.modelValue"
-      :placeholder="props.placeholder"
+      v-model="modelValue"
+      :placeholder="placeholder"
       size="medium"
       class="w-full"
     />
@@ -12,13 +12,12 @@
   </InputGroup>
 </template>
 <script setup>
-import { defineProps } from 'vue'
+const modelValue = defineModel({
+  type: String,
+  required: true,
+})
 
-const props = defineProps({
-  modelValue: {
-    type: String,
-    required: true,
-  },
+defineProps({
   placeholder: {
     type: String,
     required: false,

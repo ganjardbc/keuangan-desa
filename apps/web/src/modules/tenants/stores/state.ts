@@ -1,7 +1,17 @@
+export interface Tenant {
+  id: string
+  name: string
+  code: string
+  address?: string
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+}
+
 export function state() {
   return {
-    message: 'Hello World',
-
-    // Add your state properties here
+    tenants: [] as Tenant[],
+    loading: false,
+    error: null as string | null,
   }
 }

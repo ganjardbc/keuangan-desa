@@ -1,79 +1,31 @@
 import api from '@/plugins/axios.ts'
 import type {
   BaseReportParams,
-  TopProductsParams,
-  DashboardParams,
-  SalesSummaryResponse,
-  DailyReportsResponse,
-  TopProductsResponse,
-  OutletComparisonResponse,
-  DashboardResponse,
+  FinanceSummaryResponse,
+  TransactionsListResponse,
+  DashboardData,
 } from '@/modules/dashboard/types/reports'
 import {
-  validateSalesSummaryData,
-  validateDailyReportsData,
-  validateTopProductsData,
-  validateOutletComparisonData,
-  validateDashboardData,
+  validateFinanceSummaryData,
+  validateTransactionsListData,
   DataValidationError,
 } from '@/modules/dashboard/utils/validation'
 
-const REPORTS_BASE_PATH = '/api/v1/reports'
-
-// ============================================================================
-// Validation Functions
-// ============================================================================
+const TRANSACTIONS_BASE_PATH = '/transactions'
 
 /**
- * Validates that a limit parameter is within the valid range (1-50)
- * @param limit - The limit value to validate
- * @throws Error if limit is outside the valid range
+ * Fetch finance summary (pemasukan, pengeluaran, saldo)
  */
-function validateLimit(limit: number | undefined): void {
-  if (limit !== undefined) {
-    if (!Number.isInteger(limit) || limit < 1 || limit > 50) {
-      throw new Error('Limit parameter must be an integer between 1 and 50')
-    }
-  }
-}
-
-/**
- * Validates that an outlet_id is a valid UUID format or null/undefined
- * @param outletId - The outlet_id to validate
- * @throws Error if outlet_id is not a valid UUID format
- */
-function validateOutletId(outletId: string | undefined): void {
-  if (outletId !== undefined && outletId !== null && outletId !== '') {
-    // UUID v4 format: 8-4-4-4-12 hexadecimal characters
-    const uuidRegex =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-    if (!uuidRegex.test(outletId)) {
-      throw new Error('outlet_id must be a valid UUID format')
-    }
-  }
-}
-
-// ============================================================================
-// Reports API Functions
-// ============================================================================
-
-/**
- * Fetch sales summary for a date range
- */
-export async function getSalesSummary(
-  params: BaseReportParams,
-): Promise<SalesSummaryResponse['data']> {
-  // Validate parameters
-  validateOutletId(params.outlet_id)
-
+export async function getFinanceSummary(): Promise<
+  FinanceSummaryResponse['data']
+> {
   try {
-    const response = await api.get<SalesSummaryResponse>(
-      `${REPORTS_BASE_PATH}/summary`,
-      { params },
+    const response = await api.get<FinanceSummaryResponse['data']>(
+      `${TRANSACTIONS_BASE_PATH}/stats`,
     )
 
     // Validate response data structure
-    const validatedData = validateSalesSummaryData(response.data.data)
+    const validatedData = validateFinanceSummaryData(response.data)
     return validatedData
   } catch (error) {
     if (error instanceof DataValidationError) {
@@ -84,77 +36,19 @@ export async function getSalesSummary(
 }
 
 /**
- * Fetch daily reports for a date range
+ * Fetch recent transactions
  */
-export async function getDailyReports(
-  params: BaseReportParams,
-): Promise<DailyReportsResponse['data']> {
-  // Validate parameters
-  validateOutletId(params.outlet_id)
-
+export async function getRecentTransactions(
+  params?: BaseReportParams,
+): Promise<TransactionsListResponse['data']> {
   try {
-    const response = await api.get<DailyReportsResponse>(
-      `${REPORTS_BASE_PATH}/daily`,
+    const response = await api.get<TransactionsListResponse['data']>(
+      TRANSACTIONS_BASE_PATH,
       { params },
     )
 
     // Validate response data structure
-    const validatedData = validateDailyReportsData(response.data.data)
-    return validatedData
-  } catch (error) {
-    if (error instanceof DataValidationError) {
-      throw new Error(`Data format error: ${error.message}`)
-    }
-    throw error
-  }
-}
-
-/**
- * Fetch top products for a date range
- */
-export async function getTopProducts(
-  params: TopProductsParams,
-): Promise<TopProductsResponse['data']> {
-  const { limit = 10, ...baseParams } = params
-
-  // Validate parameters
-  validateLimit(limit)
-  validateOutletId(baseParams.outlet_id)
-
-  try {
-    const response = await api.get<TopProductsResponse>(
-      `${REPORTS_BASE_PATH}/top-products`,
-      { params: { ...baseParams, limit } },
-    )
-
-    // Validate response data structure
-    const validatedData = validateTopProductsData(response.data.data)
-    return validatedData
-  } catch (error) {
-    if (error instanceof DataValidationError) {
-      throw new Error(`Data format error: ${error.message}`)
-    }
-    throw error
-  }
-}
-
-/**
- * Fetch outlet comparison for a date range
- */
-export async function getOutletComparison(
-  params: BaseReportParams,
-): Promise<OutletComparisonResponse['data']> {
-  // Validate parameters
-  validateOutletId(params.outlet_id)
-
-  try {
-    const response = await api.get<OutletComparisonResponse>(
-      `${REPORTS_BASE_PATH}/outlet-comparison`,
-      { params },
-    )
-
-    // Validate response data structure
-    const validatedData = validateOutletComparisonData(response.data.data)
+    const validatedData = validateTransactionsListData(response.data)
     return validatedData
   } catch (error) {
     if (error instanceof DataValidationError) {
@@ -167,77 +61,17 @@ export async function getOutletComparison(
 /**
  * Fetch consolidated dashboard data
  */
-export async function getDashboardData(
-  params: DashboardParams,
-): Promise<DashboardResponse['data']> {
-  const { limit = 10, ...baseParams } = params
+export async function getDashboardOverview(): Promise<DashboardData> {
+  const [summary, transactions] = await Promise.all([
+    getFinanceSummary(),
+    getRecentTransactions(),
+  ])
 
-  // Validate parameters
-  validateLimit(limit)
-  validateOutletId(baseParams.outlet_id)
-
-  try {
-    const response = await api.get<DashboardResponse>(
-      `${REPORTS_BASE_PATH}/dashboard`,
-      { params: { ...baseParams, limit } },
-    )
-
-    // Validate response data structure
-    const validatedData = validateDashboardData(response.data.data)
-    return validatedData
-  } catch (error) {
-    if (error instanceof DataValidationError) {
-      throw new Error(`Data format error: ${error.message}`)
-    }
-    throw error
+  return {
+    summary,
+    recentTransactions: transactions.slice(0, 5), // Only top 5
   }
 }
 
-// Export API endpoints - returns blob data
-export const exportSummary = async (
-  params: any,
-  options: any = {},
-): Promise<Blob> => {
-  const response = await api.get('/api/v1/reports/export/summary', {
-    params,
-    responseType: 'blob',
-    ...(options || {}),
-  })
-  return response.data
-}
-
-export const exportDailyReports = async (
-  params: any,
-  options: any = {},
-): Promise<Blob> => {
-  const response = await api.get('/api/v1/reports/export/daily', {
-    params,
-    responseType: 'blob',
-    ...(options || {}),
-  })
-  return response.data
-}
-
-export const exportTopProducts = async (
-  params: any,
-  options: any = {},
-): Promise<Blob> => {
-  const response = await api.get('/api/v1/reports/export/top-products', {
-    params,
-    responseType: 'blob',
-    ...(options || {}),
-  })
-  return response.data
-}
-
-export const exportOutletComparison = async (
-  params: any,
-  options: any = {},
-): Promise<Blob> => {
-  const response = await api.get('/api/v1/reports/export/outlet-comparison', {
-    params,
-    responseType: 'blob',
-    ...(options || {}),
-  })
-  return response.data
-}
+// Deprecated or removed: sales, products, and outlet specific endpoints
+// These no longer exist in the village finance API.

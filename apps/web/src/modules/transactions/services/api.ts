@@ -1,27 +1,29 @@
 import api from '@/plugins/axios.ts'
 
-export const getListtransactions = async (data: any, options: any = {}) => {
-  return await api.get('/api/transactions', {
-    params: data,
-    ...(options || {}),
-  })
+export const getTransactions = async (params?: any) => {
+  return await api.get('/transactions', { params })
 }
 
-export const getDetailtransactions = async (
-  id: string | number,
-  options: any = {},
-) => {
-  return await api.get(`/api/transactions/${id}`, { ...(options || {}) })
+export const getTransactionStats = async () => {
+  return await api.get('/transactions/stats')
 }
 
-export const posttransactions = async (data: any, options: any = {}) => {
-  return await api.post(`/api/transactions`, data, { ...(options || {}) })
+export const getTransaction = async (id: string) => {
+  return await api.get(`/transactions/${id}`)
 }
 
-export const puttransactions = async (
-  id: string | number,
-  data: any,
-  options: any = {},
-) => {
-  return await api.put(`/api/transactions/${id}`, data, { ...(options || {}) })
+export const createTransaction = async (data: any) => {
+  return await api.post('/transactions', data)
+}
+
+export const updateTransaction = async (id: string, data: any) => {
+  return await api.put(`/transactions/${id}`, data)
+}
+
+export const deleteTransaction = async (id: string) => {
+  return await api.delete(`/transactions/${id}`)
+}
+
+export const getKasAccounts = async () => {
+  return await api.get('/kas-accounts')
 }
