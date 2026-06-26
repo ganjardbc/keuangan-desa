@@ -27,8 +27,6 @@ const { isDark, toggleDarkMode, initializeTheme } = useDarkMode()
 onMounted(() => {
   // Initialize theme on mount
   initializeTheme()
-
-  console.log('test commit review oleh AI')
 })
 </script>
 <style scoped>
