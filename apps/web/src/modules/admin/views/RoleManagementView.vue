@@ -8,8 +8,8 @@ import Checkbox from 'primevue/checkbox'
 import InputText from 'primevue/inputtext'
 import Tag from 'primevue/tag'
 import Dialog from 'primevue/dialog'
-import api from '../../../lib/axios'
-import TemplateList from '../../../components/TemplateList.vue'
+import api from '@/lib/axios'
+import TemplateList from '@/components/TemplateList.vue'
 
 interface Permission {
   id: string

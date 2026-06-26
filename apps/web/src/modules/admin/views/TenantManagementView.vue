@@ -7,8 +7,8 @@ import Dialog from 'primevue/dialog'
 import InputText from 'primevue/inputtext'
 import Tag from 'primevue/tag'
 import SelectButton from 'primevue/selectbutton'
-import api from '../../../lib/axios'
-import TemplateList from '../../../components/TemplateList.vue'
+import api from '@/lib/axios'
+import TemplateList from '@/components/TemplateList.vue'
 
 const tenants = ref<any[]>([])
 const loading = ref(false)

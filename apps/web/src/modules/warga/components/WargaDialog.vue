@@ -36,20 +36,20 @@ const statusConfig: Record<
 > = {
   sudah_bayar: {
     label: 'Lunas',
-    text: '!text-emerald-700',
-    bg: '!bg-emerald-50/80 !border-emerald-200/60',
+    text: '!text-emerald-700 dark:!text-emerald-400',
+    bg: '!bg-emerald-50/80 dark:!bg-emerald-950/30 !border-emerald-200/60 dark:!border-emerald-900/30',
     icon: 'pi-check-circle',
   },
   belum_bayar: {
     label: 'Belum Bayar',
-    text: '!text-amber-700',
-    bg: '!bg-amber-50/80 !border-amber-200/60',
+    text: '!text-amber-700 dark:!text-amber-400',
+    bg: '!bg-amber-50/80 dark:!bg-amber-950/30 !border-amber-200/60 dark:!border-amber-900/30',
     icon: 'pi-exclamation-circle',
   },
   menunggak: {
     label: 'Menunggak',
-    text: '!text-rose-700',
-    bg: '!bg-rose-50/80 !border-rose-200/60',
+    text: '!text-rose-700 dark:!text-rose-400',
+    bg: '!bg-rose-50/80 dark:!bg-rose-950/30 !border-rose-200/60 dark:!border-rose-900/30',
     icon: 'pi-exclamation-triangle',
   },
 }
@@ -58,8 +58,8 @@ const getStatusConfig = (status: string) => {
   return (
     statusConfig[status] || {
       label: status,
-      text: '!text-slate-600',
-      bg: '!bg-slate-50 !border-slate-200',
+      text: '!text-slate-600 dark:!text-zinc-400',
+      bg: '!bg-slate-50 dark:!bg-zinc-800 !border-slate-200 dark:!border-zinc-700',
       icon: 'pi-circle',
     }
   )
@@ -100,57 +100,57 @@ const handleSave = () => {
     v-model:visible="visible"
     :header="isEditing ? 'Edit Data Warga' : 'Tambah Warga Baru'"
     modal
-    class="w-full max-w-md bg-white border border-slate-200 rounded-2xl text-slate-900"
+    class="w-full max-w-md bg-white dark:bg-dark-secondary border border-slate-200 dark:border-zinc-800 rounded-2xl text-slate-900 dark:text-zinc-100"
   >
     <div class="space-y-4 pt-4">
       <div class="flex flex-col gap-2">
         <label
-          class="text-xs font-semibold text-slate-500 uppercase tracking-wider"
+          class="text-xs font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider"
           >Nama Lengkap</label
         >
         <InputText
           v-model="name"
           placeholder="Contoh: Budi Santoso"
-          class="w-full !bg-white !border-slate-200 !text-slate-900 placeholder-slate-400 rounded-xl text-sm"
+          class="w-full !bg-white dark:!bg-dark !border-slate-200 dark:!border-zinc-800 !text-slate-900 dark:!text-zinc-100 placeholder-slate-400 dark:placeholder-zinc-500 rounded-xl text-sm"
           required
         />
       </div>
 
       <div class="flex flex-col gap-2">
         <label
-          class="text-xs font-semibold text-slate-500 uppercase tracking-wider"
+          class="text-xs font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider"
           >Nomor Rumah</label
         >
         <InputText
           v-model="houseNumber"
           placeholder="Contoh: A-12"
-          class="w-full !bg-white !border-slate-200 !text-slate-900 placeholder-slate-400 rounded-xl text-sm"
+          class="w-full !bg-white dark:!bg-dark !border-slate-200 dark:!border-zinc-800 !text-slate-900 dark:!text-zinc-100 placeholder-slate-400 dark:placeholder-zinc-500 rounded-xl text-sm"
           required
         />
       </div>
 
       <div class="flex flex-col gap-2">
         <label
-          class="text-xs font-semibold text-slate-500 uppercase tracking-wider"
+          class="text-xs font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider"
           >Nomor Telp / WhatsApp</label
         >
         <InputText
           v-model="phoneNumber"
           placeholder="Contoh: 08123456789"
-          class="w-full !bg-white !border-slate-200 !text-slate-900 placeholder-slate-400 rounded-xl text-sm"
+          class="w-full !bg-white dark:!bg-dark !border-slate-200 dark:!border-zinc-800 !text-slate-900 dark:!text-zinc-100 placeholder-slate-400 dark:placeholder-zinc-500 rounded-xl text-sm"
         />
       </div>
 
       <div class="flex flex-col gap-2">
         <label
-          class="text-xs font-semibold text-slate-500 uppercase tracking-wider"
+          class="text-xs font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider"
           >Status Iuran</label
         >
         <Select
           v-model="status"
           :options="statuses"
           placeholder="Pilih Status"
-          class="w-full !bg-white !border-slate-200 !text-slate-900 rounded-xl text-sm"
+          class="w-full !bg-white dark:!bg-dark !border-slate-200 dark:!border-zinc-800 !text-slate-900 dark:!text-zinc-100 rounded-xl text-sm"
           required
         >
           <template #value="slotProps">
@@ -158,9 +158,10 @@ const handleSave = () => {
               <i
                 :class="`pi ${getStatusConfig(slotProps.value).icon} text-xs ${getStatusConfig(slotProps.value).text}`"
               />
-              <span class="font-medium text-slate-700 text-xs">{{
-                getStatusConfig(slotProps.value).label
-              }}</span>
+              <span
+                class="font-medium text-slate-700 dark:text-zinc-300 text-xs"
+                >{{ getStatusConfig(slotProps.value).label }}</span
+              >
             </div>
             <span v-else>{{ slotProps.placeholder }}</span>
           </template>
@@ -169,9 +170,10 @@ const handleSave = () => {
               <i
                 :class="`pi ${getStatusConfig(slotProps.option).icon} text-xs ${getStatusConfig(slotProps.option).text}`"
               />
-              <span class="font-medium text-slate-700 text-xs">{{
-                getStatusConfig(slotProps.option).label
-              }}</span>
+              <span
+                class="font-medium text-slate-700 dark:text-zinc-300 text-xs"
+                >{{ getStatusConfig(slotProps.option).label }}</span
+              >
             </div>
           </template>
         </Select>

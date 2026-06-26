@@ -96,12 +96,12 @@ const handleSaveSubmit = () => {
     v-model:visible="visible"
     header="Hubungkan Iuran Massal"
     modal
-    class="w-full max-w-4xl bg-white border border-slate-200 rounded-2xl text-slate-900"
+    class="w-full max-w-4xl bg-white dark:bg-dark-secondary border border-slate-200 dark:border-zinc-800 rounded-2xl text-slate-900 dark:text-zinc-100"
   >
     <div class="space-y-6 pt-4">
       <!-- Info Banner -->
       <div
-        class="bg-primary-50/50 border border-primary-100 p-4 rounded-2xl flex items-start gap-3 relative overflow-hidden"
+        class="bg-primary-50/50 dark:bg-primary-950/20 border border-primary-100 dark:border-primary-900/30 p-4 rounded-2xl flex items-start gap-3 relative overflow-hidden"
       >
         <div class="absolute -right-3 -top-3 text-primary-100/30 select-none">
           <i class="pi pi-cog text-6xl"></i>
@@ -109,8 +109,10 @@ const handleSaveSubmit = () => {
         <i
           class="pi pi-info-circle text-primary-600 text-lg mt-0.5 flex-shrink-0"
         ></i>
-        <div class="relative z-10 text-xs text-slate-600 leading-relaxed">
-          <p class="font-bold text-primary-800 mb-0.5">
+        <div
+          class="relative z-10 text-xs text-slate-600 dark:text-zinc-300 leading-relaxed"
+        >
+          <p class="font-bold text-primary-800 dark:text-primary-400 mb-0.5">
             Petakan Iuran Massal Warga
           </p>
           Menghubungkan satu jenis iuran bulanan bagi beberapa warga sekaligus.
@@ -122,13 +124,15 @@ const handleSaveSubmit = () => {
       <!-- Error Message Banner -->
       <div
         v-if="errorMessage"
-        class="bg-rose-50 border border-rose-200 text-rose-700 p-4 rounded-2xl text-xs flex items-start gap-2.5 shadow-sm"
+        class="bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/30 text-rose-700 dark:text-rose-400 p-4 rounded-2xl text-xs flex items-start gap-2.5 shadow-sm"
       >
         <i
           class="pi pi-exclamation-circle text-base text-rose-600 mt-0.5 flex-shrink-0"
         ></i>
         <div class="flex-1">
-          <p class="font-bold text-rose-800">Gagal Memproses Pemetaan Iuran</p>
+          <p class="font-bold text-rose-800 dark:text-rose-400">
+            Gagal Memproses Pemetaan Iuran
+          </p>
           <p class="mt-0.5">{{ errorMessage }}</p>
         </div>
       </div>
@@ -138,10 +142,10 @@ const handleSaveSubmit = () => {
         <!-- Left Column: Iuran Config -->
         <div class="md:col-span-5 space-y-4">
           <div
-            class="bg-slate-50 border border-slate-200 p-5 rounded-2xl space-y-4 shadow-sm"
+            class="bg-slate-50 dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 p-5 rounded-2xl space-y-4 shadow-sm"
           >
             <h3
-              class="text-xs font-bold text-slate-700 uppercase tracking-wider border-b border-slate-200 pb-2 flex items-center gap-1.5"
+              class="text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider border-b border-slate-200 dark:border-zinc-800 pb-2 flex items-center gap-1.5"
             >
               <i class="pi pi-cog text-slate-400"></i>
               Konfigurasi Iuran
@@ -150,7 +154,7 @@ const handleSaveSubmit = () => {
             <!-- Select Jenis Iuran -->
             <div class="flex flex-col gap-1.5">
               <label
-                class="text-[10px] font-bold text-slate-500 uppercase tracking-wider"
+                class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider"
               >
                 Kategori Iuran
               </label>
@@ -160,14 +164,14 @@ const handleSaveSubmit = () => {
                 option-value="id"
                 option-label="name"
                 placeholder="Pilih Iuran"
-                class="w-full !bg-white !border-slate-200 !text-slate-900 rounded-xl text-xs shadow-sm focus:!border-primary-500 focus:!ring-primary-500/20"
+                class="w-full !bg-white dark:!bg-dark !border-slate-200 dark:!border-zinc-800 !text-slate-900 dark:!text-zinc-100 rounded-xl text-xs shadow-sm focus:!border-primary-500 focus:!ring-primary-500/20"
               />
             </div>
 
             <!-- Custom Amount -->
             <div class="flex flex-col gap-1.5">
               <label
-                class="text-[10px] font-bold text-slate-500 uppercase tracking-wider"
+                class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider"
               >
                 Nominal Tarif Kustom (Rp)
               </label>
@@ -179,7 +183,7 @@ const handleSaveSubmit = () => {
                 locale="id-ID"
                 :min="0"
                 class="w-full"
-                input-class="w-full !bg-white !border-slate-200 !text-slate-900 placeholder-slate-400 rounded-xl text-xs shadow-sm focus:!border-primary-500 focus:!ring-primary-500/20"
+                input-class="w-full !bg-white dark:!bg-dark !border-slate-200 dark:!border-zinc-800 !text-slate-900 dark:!text-zinc-100 placeholder-slate-400 dark:placeholder-zinc-500 rounded-xl text-xs shadow-sm focus:!border-primary-500 focus:!ring-primary-500/20"
               />
             </div>
           </div>
@@ -187,16 +191,22 @@ const handleSaveSubmit = () => {
           <!-- Total Summary Box -->
           <div
             v-if="selectedCount > 0 && selectedJenisIuranId"
-            class="bg-primary-50/25 border border-primary-100 p-5 rounded-2xl space-y-4 shadow-sm"
+            class="bg-primary-50/25 dark:bg-primary-950/10 border border-primary-100 dark:border-primary-900/20 p-5 rounded-2xl space-y-4 shadow-sm"
           >
             <div class="flex items-center justify-between pt-1">
               <div class="flex flex-col">
-                <span class="text-xs font-bold text-slate-500">Penerima:</span>
-                <span class="text-[10px] text-slate-400 font-medium"
+                <span
+                  class="text-xs font-bold text-slate-500 dark:text-zinc-400"
+                  >Penerima:</span
+                >
+                <span
+                  class="text-[10px] text-slate-400 dark:text-zinc-500 font-medium"
                   >({{ selectedCount }} Warga Terpilih)</span
                 >
               </div>
-              <span class="text-xs font-extrabold text-primary-700">
+              <span
+                class="text-xs font-extrabold text-primary-700 dark:text-primary-400"
+              >
                 Pencatatan Massal
               </span>
             </div>
@@ -217,7 +227,7 @@ const handleSaveSubmit = () => {
             class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
           >
             <h4
-              class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 select-none"
+              class="text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider flex items-center gap-1.5 select-none"
             >
               <i class="pi pi-user-check text-primary-500"></i>
               Daftar Penerima
@@ -228,7 +238,7 @@ const handleSaveSubmit = () => {
                 type="button"
                 severity="primary"
                 link
-                class="!text-[10px] !text-primary-600 !font-extrabold hover:!text-primary-800 !transition-colors !cursor-pointer !p-0"
+                class="!text-[10px] !text-primary-600 hover:!text-primary-800 !font-extrabold !transition-colors !cursor-pointer !p-0"
                 :label="isAllSelected ? 'Batal Semua' : 'Pilih Semua'"
                 @click="toggleAllSelection"
               />
@@ -252,16 +262,16 @@ const handleSaveSubmit = () => {
           <!-- Residents grid checklist -->
           <div
             v-if="filteredModalWargaList.length > 0"
-            class="border border-slate-100 rounded-2xl max-h-[350px] overflow-y-auto bg-slate-50/30 p-3 grid grid-cols-1 sm:grid-cols-2 gap-3 pr-1"
+            class="border border-slate-100 dark:border-zinc-800 rounded-2xl max-h-[350px] overflow-y-auto bg-slate-50/30 dark:bg-zinc-900/20 p-3 grid grid-cols-1 sm:grid-cols-2 gap-3 pr-1"
           >
             <div
               v-for="warga in filteredModalWargaList"
               :key="warga.id"
-              class="flex items-start justify-between p-3 bg-white border rounded-2xl shadow-sm hover:border-primary-300 hover:shadow transition-all cursor-pointer relative group"
+              class="flex items-start justify-between p-3 bg-white dark:bg-dark border rounded-2xl shadow-sm hover:border-primary-300 dark:hover:border-primary-700 hover:shadow transition-all cursor-pointer relative group"
               :class="
                 selectedWargaChecklist[warga.id]
                   ? 'border-primary-500/50 bg-primary-50/5'
-                  : 'border-slate-100'
+                  : 'border-slate-100 dark:border-zinc-800'
               "
               @click="
                 selectedWargaChecklist[warga.id] =
@@ -279,12 +289,12 @@ const handleSaveSubmit = () => {
                 </div>
                 <div class="min-w-0">
                   <p
-                    class="font-bold text-slate-850 text-xs truncate group-hover:text-primary-700 transition-colors"
+                    class="font-bold text-slate-800 dark:text-zinc-200 text-xs truncate group-hover:text-primary-700 dark:group-hover:text-primary-400 transition-colors"
                   >
                     {{ warga.name }}
                   </p>
                   <span
-                    class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-slate-100 text-[9px] font-bold text-slate-500 mt-1"
+                    class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-slate-100 dark:bg-zinc-800 text-[9px] font-bold text-slate-500 dark:text-zinc-400 mt-1"
                   >
                     Rumah: {{ warga.houseNumber }}
                   </span>
@@ -294,7 +304,7 @@ const handleSaveSubmit = () => {
           </div>
           <div
             v-else
-            class="text-center py-16 bg-slate-50 border border-slate-200 border-dashed rounded-2xl text-slate-400 text-xs flex flex-col items-center justify-center gap-2 select-none"
+            class="text-center py-16 bg-slate-50 dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 border-dashed rounded-2xl text-slate-400 dark:text-zinc-500 text-xs flex flex-col items-center justify-center gap-2 select-none"
           >
             <i class="pi pi-search text-xl text-slate-300"></i>
             <span>Tidak ada warga yang cocok dengan pencarian Anda.</span>

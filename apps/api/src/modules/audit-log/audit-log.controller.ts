@@ -21,7 +21,7 @@ export class AuditLogController {
    *   - userId   (string, optional filter)
    */
   @Get()
-  @RequirePermission('transaction:read')
+  @RequirePermission('log-audit.read')
   async findAll(
     @Request() req: any,
     @Query('page') page?: string,
@@ -50,7 +50,7 @@ export class AuditLogController {
    * Used to populate filter dropdown on the frontend.
    */
   @Get('action-types')
-  @RequirePermission('transaction:read')
+  @RequirePermission('log-audit.read')
   async getActionTypes(
     @Request() req: any,
     @Query('tenantId') tenantIdQuery?: string,

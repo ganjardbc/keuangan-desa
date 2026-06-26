@@ -54,19 +54,22 @@ const formatCurrency = (val: number) => {
     v-model:visible="visible"
     header="Kelola Iuran Warga"
     modal
-    class="w-full max-w-lg bg-white border border-slate-200 rounded-2xl text-slate-900"
+    class="w-full max-w-lg bg-white dark:bg-dark-secondary border border-slate-200 dark:border-zinc-800 rounded-2xl text-slate-900 dark:text-zinc-100"
   >
     <div class="space-y-6 pt-4">
       <!-- Add New Mapping Form -->
       <div
-        class="bg-violet-50 border border-violet-100 p-4 rounded-xl space-y-4"
+        class="bg-violet-50 dark:bg-violet-950/20 border border-violet-100 dark:border-violet-900/30 p-4 rounded-xl space-y-4"
       >
-        <p class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+        <p
+          class="text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider"
+        >
           Hubungkan ke Iuran Baru
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="flex flex-col gap-1.5">
-            <label class="text-[10px] text-slate-500 uppercase tracking-wider"
+            <label
+              class="text-[10px] text-slate-500 dark:text-zinc-400 uppercase tracking-wider"
               >Jenis Iuran</label
             >
             <Select
@@ -75,11 +78,12 @@ const formatCurrency = (val: number) => {
               option-value="id"
               option-label="name"
               placeholder="Pilih Iuran"
-              class="w-full !bg-white !border-slate-200 !text-slate-900 rounded-xl text-xs"
+              class="w-full !bg-white dark:!bg-dark !border-slate-200 dark:!border-zinc-800 !text-slate-900 dark:!text-zinc-100 rounded-xl text-xs"
             />
           </div>
           <div class="flex flex-col gap-1.5">
-            <label class="text-[10px] text-slate-500 uppercase tracking-wider"
+            <label
+              class="text-[10px] text-slate-500 dark:text-zinc-400 uppercase tracking-wider"
               >Tarif Kustom (Opsional Rp)</label
             >
             <InputNumber
@@ -90,7 +94,7 @@ const formatCurrency = (val: number) => {
               locale="id-ID"
               :min="0"
               class="w-full"
-              input-class="w-full !bg-white !border-slate-200 !text-slate-900 placeholder-slate-400 rounded-xl text-xs"
+              input-class="w-full !bg-white dark:!bg-dark !border-slate-200 dark:!border-zinc-800 !text-slate-900 dark:!text-zinc-100 placeholder-slate-400 dark:placeholder-zinc-500 rounded-xl text-xs"
             />
           </div>
         </div>
@@ -106,23 +110,25 @@ const formatCurrency = (val: number) => {
       <!-- Mapped Iuran List -->
       <div>
         <p
-          class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3"
+          class="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider mb-3"
         >
           Iuran yang Diikuti:
         </p>
-        <div class="divide-y divide-slate-100">
+        <div class="divide-y divide-slate-100 dark:divide-zinc-800">
           <div
             v-for="mapping in mappedIuran"
             :key="mapping.id"
             class="flex items-center justify-between py-3 first:pt-0"
           >
             <div>
-              <p class="text-sm font-semibold text-slate-900">
+              <p
+                class="text-sm font-semibold text-slate-900 dark:text-zinc-100"
+              >
                 {{ mapping.jenisIuran.name }}
               </p>
-              <p class="text-xs text-slate-500">
+              <p class="text-xs text-slate-500 dark:text-zinc-400">
                 Nominal:
-                <span class="text-violet-600 font-bold">
+                <span class="text-violet-600 dark:text-violet-400 font-bold">
                   {{
                     formatCurrency(
                       mapping.customAmount ?? mapping.jenisIuran.defaultAmount,
@@ -131,7 +137,7 @@ const formatCurrency = (val: number) => {
                 </span>
                 <span
                   v-if="mapping.customAmount"
-                  class="text-[10px] text-emerald-600 ml-1"
+                  class="text-[10px] text-emerald-600 dark:text-emerald-400 ml-1"
                   >(Tarif Kustom)</span
                 >
               </p>
@@ -148,7 +154,7 @@ const formatCurrency = (val: number) => {
 
           <div
             v-if="mappedIuran.length === 0"
-            class="text-center p-6 text-slate-400 text-xs"
+            class="text-center p-6 text-slate-400 dark:text-zinc-500 text-xs"
           >
             Warga ini belum mengikuti iuran apapun.
           </div>

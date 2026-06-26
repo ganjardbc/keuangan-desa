@@ -41,7 +41,7 @@ defineProps<TemplateListProps>()
 }
 
 .template-list__title {
-  @apply text-xl font-bold text-slate-900;
+  @apply text-xl font-bold text-black dark:text-white;
 }
 
 .template-list__subtitle {

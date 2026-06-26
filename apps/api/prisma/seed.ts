@@ -68,68 +68,209 @@ async function main() {
   console.log('Roles created.');
 
   // 3. Create Permissions
+  // All RBAC permissions from apps/web/src/modules/*/services/rbac.ts
   const permissions = [
-    { name: 'transaction:create', description: 'Membuat transaksi kas baru' },
-    { name: 'transaction:read', description: 'Melihat riwayat transaksi kas' },
-    { name: 'warga:write', description: 'Mengelola data profil warga dan iuran' },
-    { name: 'warga:read', description: 'Melihat data warga' },
+  // Dashboard (non-admin / warga only)
+    { name: 'dashboard.view', description: 'Melihat halaman dashboard (khusus warga)' },
+    { name: 'reports.view', description: 'Melihat halaman laporan' },
     { name: 'report:export', description: 'Mengunduh laporan PDF/Excel' },
+
+    // Overview (admin-level roles only)
+    { name: 'overview.view', description: 'Melihat halaman overview ringkasan keuangan (admin)' },
+
+    // Transactions
+    { name: 'transactions.read', description: 'Melihat riwayat transaksi' },
+    { name: 'transactions.create', description: 'Membuat transaksi baru' },
+    { name: 'transactions.update', description: 'Mengubah data transaksi' },
+    { name: 'transactions.delete', description: 'Menghapus transaksi' },
+
+    // Kas (Cash Accounts)
+    { name: 'kas.read', description: 'Melihat data akun kas' },
+    { name: 'kas.create', description: 'Membuat akun kas baru' },
+    { name: 'kas.update', description: 'Mengubah data akun kas' },
+    { name: 'kas.delete', description: 'Menghapus akun kas' },
+
+    // Warga (Residents)
+    { name: 'warga.read', description: 'Melihat data warga' },
+    { name: 'warga.create', description: 'Menambahkan data warga baru' },
+    { name: 'warga.update', description: 'Mengubah data warga' },
+    { name: 'warga.delete', description: 'Menghapus data warga' },
+
+    // Iuran (Fees/Dues)
+    { name: 'iuran.read', description: 'Melihat data iuran' },
+    { name: 'iuran.create', description: 'Membuat jenis iuran baru' },
+    { name: 'iuran.update', description: 'Mengubah data iuran' },
+    { name: 'iuran.delete', description: 'Menghapus data iuran' },
+
+    // Rekap Iuran
+    { name: 'rekap-iuran.read', description: 'Melihat rekapitulasi iuran' },
+    { name: 'rekap-iuran.create', description: 'Membuat rekap iuran' },
+    { name: 'rekap-iuran.update', description: 'Mengubah rekap iuran' },
+    { name: 'rekap-iuran.delete', description: 'Menghapus rekap iuran' },
+
+    // Kuitansi (Receipts)
+    { name: 'kuitansi.read', description: 'Melihat kuitansi' },
+    { name: 'kuitansi.create', description: 'Membuat kuitansi baru' },
+    { name: 'kuitansi.update', description: 'Mengubah kuitansi' },
+    { name: 'kuitansi.delete', description: 'Menghapus kuitansi' },
+
+    // Projek (Projects)
+    { name: 'projek.read', description: 'Melihat data proyek kegiatan' },
+    { name: 'projek.create', description: 'Membuat proyek kegiatan baru' },
+    { name: 'projek.update', description: 'Mengubah data proyek kegiatan' },
+    { name: 'projek.delete', description: 'Menghapus proyek kegiatan' },
+
+    // Log Audit
+    { name: 'log-audit.read', description: 'Melihat log audit' },
+    { name: 'log-audit.create', description: 'Membuat log audit' },
+    { name: 'log-audit.update', description: 'Mengubah log audit' },
+    { name: 'log-audit.delete', description: 'Menghapus log audit' },
+
+    // Notification
+    { name: 'notification.read', description: 'Melihat notifikasi' },
+    { name: 'notification.update', description: 'Mengubah status notifikasi' },
+
+    // Profile
+    { name: 'profile.read', description: 'Melihat profil pengguna' },
+    { name: 'profile.create', description: 'Membuat profil pengguna' },
+    { name: 'profile.update', description: 'Mengubah profil pengguna' },
+    { name: 'profile.delete', description: 'Menghapus profil pengguna' },
+
+    // Settings
+    { name: 'settings.profile.read', description: 'Melihat pengaturan profil' },
+    { name: 'settings.profile.update', description: 'Mengubah pengaturan profil' },
+    { name: 'settings.password.update', description: 'Mengubah kata sandi' },
+    { name: 'settings.email.update', description: 'Mengubah alamat email' },
+    { name: 'settings.account.deactivate', description: 'Menonaktifkan akun' },
+    { name: 'settings.site.update', description: 'Mengubah pengaturan situs (tema, bahasa, timezone)' },
+
+    // Admin: Roles/RBAC Management
+    { name: 'admin:rbac', description: 'Mengelola role dan permission (RBAC)' },
+
+    // Admin: Tenant Management
+    { name: 'admin:tenants', description: 'Mengelola data tenant' },
+
+    // Admin: User Management
+    { name: 'admin:users', description: 'Mengelola data pengguna' },
   ];
 
-  const createdPermissions = [];
+  const createdPermissions: Record<string, { id: string; name: string }> = {};
   for (const perm of permissions) {
     const p = await prisma.permission.create({ data: perm });
-    createdPermissions.push(p);
+    createdPermissions[p.name] = p;
   }
-  console.log('Permissions created.');
+  console.log(`Permissions created: ${Object.keys(createdPermissions).length} total.`);
 
   // 4. Map Permissions to Roles
-  // Super Admin gets all
-  for (const perm of createdPermissions) {
-    await prisma.rolePermission.create({
-      data: { roleId: roleSuperAdmin.id, permissionId: perm.id },
-    });
-  }
-  // Bendahara gets all
-  for (const perm of createdPermissions) {
-    await prisma.rolePermission.create({
-      data: { roleId: roleBendahara.id, permissionId: perm.id },
-    });
-  }
-  // Ketua RT gets read access & report export
-  const rtPerms = createdPermissions.filter(p => 
-    ['transaction:read', 'warga:read', 'report:export'].includes(p.name)
-  );
-  for (const perm of rtPerms) {
-    await prisma.rolePermission.create({
-      data: { roleId: roleRT.id, permissionId: perm.id },
-    });
-  }
-  // Warga gets transaction:read only
-  const wargaPerms = createdPermissions.filter(p => p.name === 'transaction:read');
-  for (const perm of wargaPerms) {
-    await prisma.rolePermission.create({
-      data: { roleId: roleWarga.id, permissionId: perm.id },
-    });
-  }
-  // Sekretaris RT gets transaction:read and warga:read
-  const sekPerms = createdPermissions.filter(p => 
-    ['transaction:read', 'warga:read'].includes(p.name)
-  );
-  for (const perm of sekPerms) {
-    await prisma.rolePermission.create({
-      data: { roleId: roleSekretaris.id, permissionId: perm.id },
-    });
-  }
-  // Ketua RW gets transaction:read and report:export
-  const rwPerms = createdPermissions.filter(p => 
-    ['transaction:read', 'report:export'].includes(p.name)
-  );
-  for (const perm of rwPerms) {
-    await prisma.rolePermission.create({
-      data: { roleId: roleRW.id, permissionId: perm.id },
-    });
-  }
+  // Helper to assign permissions to a role by name
+  const assignPermissions = async (roleId: string, permNames: string[]) => {
+    for (const name of permNames) {
+      const perm = createdPermissions[name];
+      if (perm) {
+        await prisma.rolePermission.create({
+          data: { roleId, permissionId: perm.id },
+        });
+      }
+    }
+  };
+
+  // All permission names for convenience
+  const allPermNames = Object.keys(createdPermissions);
+
+  // SUPER_ADMIN: gets ALL permissions
+  await assignPermissions(roleSuperAdmin.id, allPermNames);
+
+  // BENDAHARA: full access to finance, warga, iuran, projek, kas, kuitansi, rekap, + self-service
+  // Gets overview.view (admin page) but NOT dashboard.view (warga-only page)
+  await assignPermissions(roleBendahara.id, [
+    'overview.view', 'reports.view', 'report:export',
+    'transactions.read', 'transactions.create', 'transactions.update', 'transactions.delete',
+    'kas.read', 'kas.create', 'kas.update', 'kas.delete',
+    'warga.read', 'warga.create', 'warga.update', 'warga.delete',
+    'iuran.read', 'iuran.create', 'iuran.update', 'iuran.delete',
+    'rekap-iuran.read', 'rekap-iuran.create', 'rekap-iuran.update', 'rekap-iuran.delete',
+    'kuitansi.read', 'kuitansi.create', 'kuitansi.update', 'kuitansi.delete',
+    'projek.read', 'projek.create', 'projek.update', 'projek.delete',
+    'log-audit.read',
+    'notification.read', 'notification.update',
+    'profile.read', 'profile.update',
+    'settings.profile.read', 'settings.profile.update',
+    'settings.password.update', 'settings.email.update',
+    'settings.site.update', 'settings.account.deactivate',
+  ]);
+
+  // KETUA_RT: read-only access + report export
+  // Gets overview.view (admin page) but NOT dashboard.view (warga-only page)
+  await assignPermissions(roleRT.id, [
+    'overview.view', 'reports.view', 'report:export',
+    'transactions.read',
+    'kas.read',
+    'warga.read',
+    'iuran.read',
+    'rekap-iuran.read',
+    'kuitansi.read',
+    'projek.read',
+    'log-audit.read',
+    'notification.read', 'notification.update',
+    'profile.read', 'profile.update',
+    'settings.profile.read', 'settings.profile.update',
+    'settings.password.update', 'settings.email.update',
+    'settings.site.update', 'settings.account.deactivate',
+  ]);
+
+  // SEKRETARIS_RT: read + limited write (warga, iuran, kuitansi)
+  // Gets overview.view (admin page) but NOT dashboard.view (warga-only page)
+  await assignPermissions(roleSekretaris.id, [
+    'overview.view', 'reports.view', 'report:export',
+    'transactions.read',
+    'kas.read',
+    'warga.read', 'warga.create', 'warga.update',
+    'iuran.read', 'iuran.create', 'iuran.update',
+    'rekap-iuran.read', 'rekap-iuran.create', 'rekap-iuran.update',
+    'kuitansi.read', 'kuitansi.create', 'kuitansi.update',
+    'projek.read',
+    'log-audit.read',
+    'notification.read', 'notification.update',
+    'profile.read', 'profile.update',
+    'settings.profile.read', 'settings.profile.update',
+    'settings.password.update', 'settings.email.update',
+    'settings.site.update', 'settings.account.deactivate',
+  ]);
+
+  // KETUA_RW: read-only + report export (higher-level oversight)
+  // Gets overview.view (admin page) but NOT dashboard.view (warga-only page)
+  await assignPermissions(roleRW.id, [
+    'overview.view', 'reports.view', 'report:export',
+    'transactions.read',
+    'kas.read',
+    'warga.read',
+    'iuran.read',
+    'rekap-iuran.read',
+    'kuitansi.read',
+    'projek.read',
+    'log-audit.read',
+    'notification.read', 'notification.update',
+    'profile.read', 'profile.update',
+    'settings.profile.read', 'settings.profile.update',
+    'settings.password.update', 'settings.email.update',
+    'settings.site.update', 'settings.account.deactivate',
+  ]);
+
+  // WARGA: minimal self-service access
+  // Gets dashboard.view (warga-only page) but NOT overview.view (admin page)
+  await assignPermissions(roleWarga.id, [
+    'dashboard.view', 'reports.view',
+    'transactions.read',
+    'iuran.read',
+    'rekap-iuran.read',
+    'kuitansi.read',
+    'notification.read', 'notification.update',
+    'profile.read', 'profile.update',
+    'settings.profile.read', 'settings.profile.update',
+    'settings.password.update', 'settings.email.update',
+    'settings.site.update', 'settings.account.deactivate',
+  ]);
+
   console.log('RolePermissions mapped.');
 
   // 5. Create Users

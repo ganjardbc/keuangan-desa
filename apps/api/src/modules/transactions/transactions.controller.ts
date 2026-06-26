@@ -24,33 +24,33 @@ export class TransactionsController {
   constructor(private readonly transactionsService: TransactionsService) {}
 
   @Get()
-  @RequirePermission('transaction:read')
+  @RequirePermission('transactions.read')
   async findAll(@Request() req: any) {
     return this.transactionsService.findAll(req.user.tenantId);
   }
 
   @Get('stats')
-  @RequirePermission('transaction:read')
+  @RequirePermission('transactions.read')
   async getStats(@Request() req: any) {
     return this.transactionsService.getStats(req.user.tenantId);
   }
 
   @Post()
-  @RequirePermission('transaction:create')
+  @RequirePermission('transactions.create')
   @Audit('TAMBAH_TRANSAKSI')
   async create(@Body() tx: any, @Request() req: any) {
     return this.transactionsService.create(tx, req.user.id, req.user.tenantId);
   }
 
   @Put(':id')
-  @RequirePermission('transaction:create')
+  @RequirePermission('transactions.update')
   @Audit('UBAH_TRANSAKSI')
   async update(@Param('id') id: string, @Body() tx: any, @Request() req: any) {
     return this.transactionsService.update(id, tx, req.user.tenantId);
   }
 
   @Delete(':id')
-  @RequirePermission('transaction:create')
+  @RequirePermission('transactions.delete')
   @Audit('HAPUS_TRANSAKSI')
   async delete(@Param('id') id: string, @Request() req: any) {
     return this.transactionsService.delete(id, req.user.tenantId);

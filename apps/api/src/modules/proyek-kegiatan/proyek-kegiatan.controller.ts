@@ -20,25 +20,25 @@ export class ProyekKegiatanController {
   constructor(private readonly proyekKegiatanService: ProyekKegiatanService) {}
 
   @Get()
-  @RequirePermission('transaction:read')
+  @RequirePermission('projek.read')
   async findAll(@Request() req: any) {
     return this.proyekKegiatanService.findAll(req.user.tenantId);
   }
 
   @Get(':id')
-  @RequirePermission('transaction:read')
+  @RequirePermission('projek.read')
   async findOne(@Param('id') id: string, @Request() req: any) {
     return this.proyekKegiatanService.findOne(id, req.user.tenantId);
   }
 
   @Post()
-  @RequirePermission('transaction:create')
+  @RequirePermission('projek.create')
   async create(@Body() body: any, @Request() req: any) {
     return this.proyekKegiatanService.create(body, req.user.tenantId);
   }
 
   @Put(':id')
-  @RequirePermission('transaction:create')
+  @RequirePermission('projek.update')
   async update(
     @Param('id') id: string,
     @Body() body: any,
@@ -48,7 +48,7 @@ export class ProyekKegiatanController {
   }
 
   @Delete(':id')
-  @RequirePermission('transaction:create')
+  @RequirePermission('projek.delete')
   async delete(@Param('id') id: string, @Request() req: any) {
     return this.proyekKegiatanService.delete(id, req.user.tenantId);
   }
